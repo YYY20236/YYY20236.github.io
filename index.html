@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>测测你是不是张凌赫老婆</title>
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box;}
+        body{
+            background: #f8e8f2;
+            font-family: "微软雅黑",sans-serif;
+            padding: 30px;
+        }
+        .box{
+            max-width: 500px;
+            margin: 0 auto;
+            background: #fff;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 0 15px #e0c8d8;
+        }
+        h1{
+            text-align: center;
+            color: #c8699b;
+            margin-bottom: 25px;
+            font-size: 24px;
+        }
+        .item{
+            margin: 15px 0;
+            font-size: 16px;
+            line-height: 1.6;
+        }
+        button{
+            width: 100%;
+            padding: 12px;
+            background: #c8699b;
+            color: #fff;
+            border: none;
+            border-radius: 10px;
+            font-size: 18px;
+            margin-top: 20px;
+            cursor: pointer;
+        }
+        #result{
+            margin-top: 25px;
+            text-align: center;
+            font-size: 20px;
+            font-weight: bold;
+            color: #b84e85;
+        }
+    </style>
+</head>
+<body>
+    <div class="box">
+        <h1>👑 张凌赫老婆资格测试</h1>
+        <div id="testList">
+            <div class="item">
+                1. 超吃张凌赫的古装颜值和清冷氛围感
+                <br>
+                <input type="radio" name="q1" value="1">是
+                <input type="radio" name="q1" value="0">否
+            </div>
+            <div class="item">
+                2. 喜欢190+高个子长腿男神
+                <br>
+                <input type="radio" name="q2" value="1">是
+                <input type="radio" name="q2" value="0">否
+            </div>
+            <div class="item">
+                3. 偏爱学霸理性温柔型男生
+                <br>
+                <input type="radio" name="q3" value="1">是
+                <input type="radio" name="q3" value="0">否
+            </div>
+            <div class="item">
+                4. 觉得张凌赫性格低调又沉稳很迷人
+                <br>
+                <input type="radio" name="q4" value="1">是
+                <input type="radio" name="q4" value="0">否
+            </div>
+            <div class="item">
+                5. 能接受低调恋爱，不喜欢高调炒作
+                <br>
+                <input type="radio" name="q5" value="1">是
+                <input type="radio" name="q5" value="0">否
+            </div>
+            <div class="item">
+                6. 愿意安静陪伴，不无理取闹黏人
+                <br>
+                <input type="radio" name="q6" value="1">是
+                <input type="radio" name="q6" value="0">否
+            </div>
+            <div class="item">
+                7. 追张凌赫很久，是真心喜欢不是跟风
+                <br>
+                <input type="radio" name="q7" value="1">是
+                <input type="radio" name="q7" value="0">否
+            </div>
+            <div class="item">
+                8. 欣赏张凌赫自律上进、认真拍戏的样子
+                <br>
+                <input type="radio" name="q8" value="1">是
+                <input type="radio" name="q8" value="0">否
+            </div>
+            <div class="item">
+                9. 自己气质温柔干净，和他很适配
+                <br>
+                <input type="radio" name="q9" value="1">是
+                <input type="radio" name="q9" value="0">否
+            </div>
+            <div class="item">
+                10. 认定张凌赫就是自己的理想型男神
+                <br>
+                <input type="radio" name="q10" value="1">是
+                <input type="radio" name="q10" value="0">否
+            </div>
+        </div>
+        <button onclick="calcScore()">立即测试适配度</button>
+        <div id="result"></div>
+    </div>
+
+    <script>
+        function calcScore(){
+            let score = 0;
+            for(let i=1;i<=10;i++){
+                let val = document.querySelector(`input[name="q${i}"]:checked`);
+                if(!val){
+                    alert("请把所有题目都选完再提交！");
+                    return;
+                }
+                score += Number(val.value);
+            }
+            let percent = score * 10;
+            let resText = "";
+            if(percent === 100){
+                resText = `适配度：${percent}% 🎉 天选张凌赫正牌老婆！`;
+            }else if(percent >= 70){
+                resText = `适配度：${percent}% ✨ 超适配，预定女友席位！`;
+            }else if(percent >= 50){
+                resText = `适配度：${percent}% 💫 有缘路人粉，还有机会逆袭！`;
+            }else{
+                resText = `适配度：${percent}% 🌙 暂时无缘，默默守护就好啦`;
+            }
+            document.getElementById("result").innerText = resText;
+        }
+    </script>
+</body>
+</html>
